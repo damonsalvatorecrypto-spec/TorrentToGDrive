@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Torrent to GDrive local credentials and build outputs
+rclone.conf
+**/rclone.conf
+release/
+dist/
+build/work/
+third_party/rclone/rclone.exe
+third_party/rclone/rclone.zip
+third_party/rclone/extract/
+*.iss.bak
+*.log
+*.tmp
