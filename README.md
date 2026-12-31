@@ -1,84 +1,52 @@
-# Torrent to GDrive (T2G)
+# Torrent to GDrive (T2G) — source and build project
 
-A Windows desktop torrent downloader that can save downloads to a local folder or to Google Drive through Rclone.
+T2G is a Windows desktop application that uses Rclone and libtorrent to manage torrent downloads to a local folder or a configured Google Drive remote.
 
-## Version
+## Current project status
 
-**v1.0.0** — first public release preparation.
+This is the v1.0.0 source/build candidate. The application has been packaged and tested on the author's Windows 8.1 64-bit machine. Compatibility on other Windows versions and clean machines should be tested independently.
 
-The Windows installer is named `TorrentToGDrive_Setup_v1.0.0.exe`. It will be attached to the GitHub Release once the release is published.
+**Public binary redistribution is not cleared yet.** The third-party licence and notice review is still pending. See `THIRD_PARTY_NOTICES_PENDING.txt`. Do not treat this repository as a completed third-party notices bundle.
 
-## Features
+The project's own source-code licence has not yet been selected. Until a `LICENSE` file is added, no additional permission to reuse, modify, or redistribute this project's original code is granted by this repository.
 
-- Add torrents using magnet links or `.torrent` files.
-- Download to a local folder or the configured Google Drive mount.
-- Uses Rclone to mount Google Drive as drive `R:\`.
-- Shows Rclone connection status and attempts to recover the mount if it disconnects.
-- Keeps torrent registry and application settings in the current Windows user's AppData folder.
-- Supports seeding, tray operation, configurable themes and optional JARVIS sound notifications.
-- Includes a notification-only update check; updates are not silently downloaded or installed.
+## Project structure
 
-## System requirements
+- `src/main.py` — T2G application.
+- `src/updater.py` — notification-only GitHub Releases checker.
+- `assets/` — application icon and audio assets.
+- `build/` — pinned Python requirements and PyInstaller build script.
+- `installer/` — Inno Setup installer definition and build helper.
+- `third_party/rclone/README.txt` — notes about the upstream Rclone build dependency.
 
-- 64-bit Windows. The v1.0.0 installer was tested on Windows 8.1 64-bit.
-- WinFsp for Rclone's mounted-drive functionality. The installer checks for WinFsp and offers to install it if it is missing.
-- A Google Drive remote configured in Rclone and named **`gdrive`** if you want to use Google Drive downloads.
-- Internet access for torrent activity and Google Drive synchronization.
+## Build
 
-Windows versions other than the tested Windows 8.1 environment have not been independently verified for this release.
+The known-good build environment is 64-bit Python 3.8 on Windows.
 
-## Installation
+1. Install 64-bit Python 3.8.
+2. Run `build\\build_onedir.bat`.
+3. The script installs the pinned requirements, downloads the official Rclone v1.63.1 Windows AMD64 archive if `third_party\\rclone\\rclone.exe` is absent, then creates a PyInstaller one-folder build under `dist\\TorrentToGDrive`.
+4. Install Inno Setup on the build machine.
+5. Run `installer\\build_installer.bat` to create the installer under `release\\`.
 
-1. Download `TorrentToGDrive_Setup_v1.0.0.exe` from the **Assets** section of the v1.0.0 GitHub Release.
-2. Run the installer and follow the prompts. Administrator permission is required for installation and prerequisite setup.
-3. Launch **Torrent to GDrive** from the Start Menu or desktop shortcut.
-4. To use Google Drive, configure Rclone with a remote named `gdrive`. T2G does not include or supply Google account credentials.
+Keep the entire `dist\\TorrentToGDrive` directory when testing or distributing a build; the executable depends on its `_internal` directory.
 
-## Configure Rclone
+## Rclone and user configuration
 
-T2G expects the Rclone configuration file at:
+The build script downloads Rclone v1.63.1 from the official upstream distribution URL and bundles the executable into the application build. Each end user must configure their own Rclone remote named `gdrive`.
 
-```text
-%APPDATA%\rclone\rclone.conf
-```
+T2G reads the user's Rclone configuration from `%APPDATA%\\rclone\\rclone.conf`. That file, OAuth tokens, client secrets, and credentials are user-owned and must never be committed to this repository or included in a public package.
 
-The configured remote must be named `gdrive`. The application uses the `R:\` mount and stores its Rclone cache under:
+Rclone mount requires WinFsp. The Inno Setup installer checks for WinFsp and, with the user's consent, downloads and installs the pinned WinFsp 2.2 MSI from its official release URL. Verify WinFsp's platform compatibility and licensing terms for the intended target systems before publishing a binary.
 
-```text
-%APPDATA%\TorrentToGDrive\rclone-cache
-```
+## Updates
 
-**Important:** Your personal `rclone.conf` contains account authorization details. Never upload or share it. It is not included in this repository or installer.
+The application checks the repository's GitHub Releases endpoint and can notify the user when a newer non-draft, non-prerelease version is available. It does not silently download or install updates. Update `APP_VERSION` in `src/updater.py` before building a later release.
 
-## Download destinations
+## Before publishing
 
-The app can save torrent data to a selected local folder or to the Google Drive mount. Google Drive downloads first use the Rclone-mounted drive; Rclone then synchronizes data to Google Drive according to its configuration and cache behaviour.
-
-## Data and uninstall
-
-T2G stores its torrent registry, settings and log under:
-
-```text
-%APPDATA%\TorrentToGDrive
-```
-
-Uninstalling the application does not intentionally remove this user data or the user's Rclone configuration.
-
-## Troubleshooting
-
-- **Rclone is disconnected:** Check that WinFsp is installed, the `gdrive` remote is configured, and drive `R:\` is available.
-- **Google Drive remote is missing:** Run the Rclone configuration wizard and create a remote named `gdrive`.
-- **Downloads are not appearing in Google Drive immediately:** Check Rclone's mount and synchronization state; cloud synchronization can take time.
-- **Windows displays an unfamiliar-app warning:** The v1.0.0 installer is not code-signed.
-
-## Build information
-
-The distribution build uses Python 3.8 (64-bit), PySide2, libtorrent and PyInstaller. Build dependency versions are pinned in the distribution build requirements. The installer is produced with Inno Setup.
-
-The source/build project and required third-party notices are still being prepared for publication. This repository page documents the v1.0.0 application; do not treat it as a complete source-build guide until the remaining source and notice files are published.
-
-## Privacy and security
-
-- No Rclone configuration, Google credentials, access tokens, torrent registry or personal download data is included in this repository.
-- Configure only Google Drive accounts and torrent content you are authorized to use.
-- The application does not silently install application updates. Update notifications direct the user to the GitHub release page.
+- Complete the actual third-party licence and redistribution review; see `THIRD_PARTY_NOTICES_PENDING.txt`.
+- Add the project's chosen source-code `LICENSE`.
+- Ensure the final binary distribution includes all required licence texts, notices, and any required corresponding-source or relinking materials.
+- Test installation, upgrade, uninstall, torrent persistence, seeding, local-folder downloads, Google Drive downloads, Rclone recovery, tray behaviour, sounds, and update notification on supported Windows versions.
+- Do not upload `dist/`, `build/work/`, `release/`, Rclone executables, credentials, or personal configuration files to the source repository.
