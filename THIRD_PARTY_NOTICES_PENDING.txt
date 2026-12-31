@@ -1,0 +1,24 @@
+# Third-party notices and redistribution review — PENDING
+
+This checklist is not a substitute for the actual licence texts, notices, source-code obligations, or a legal redistribution review. Do not publish the v1.0.0 binary until this review is completed.
+
+The inspected PyInstaller output includes, at minimum:
+- Rclone v1.63.1 (MIT)
+- PySide2 5.15.2.1 and Shiboken2, plus Qt 5 libraries, plugins, and translations
+- libtorrent 1.2.19
+- OpenSSL 1.1.1 libraries (libcrypto and libssl)
+- Python 3.8 runtime and standard-library components
+- PyInstaller bootloader/runtime components
+- Microsoft Visual C/C++ runtime DLLs and Windows API-set/runtime components
+
+Required follow-up:
+1. Obtain the exact upstream licence and copyright/attribution files for every bundled component and relevant Qt plugin/module.
+2. Determine the exact applicable Qt/PySide2 licence for each bundled library and plugin. Review LGPL/GPL/commercial terms and all distribution obligations, including notices, relinking/replacement rights, and corresponding-source or written-offer requirements where applicable.
+3. Confirm the exact libtorrent 1.2.19 licence and the licences of its bundled OpenSSL and any other native dependencies.
+4. Include the correct OpenSSL 1.1.1 dual OpenSSL/SSLeay licence text and notices.
+5. Review Python, PyInstaller, Microsoft runtime, Qt transitive components, and every other redistributed runtime dependency.
+6. Create a complete third-party notices document and include required licence texts/source materials with the binary release.
+7. Confirm the Rclone v1.63.1 MIT copyright and permission notice is included with the release.
+8. Confirm whether the WinFsp installer download is within the permitted redistribution/use model; the MSI is downloaded at install time rather than bundled in this project.
+
+Do not mark this file complete merely by checking the package names. Retain the actual licence texts and evidence used for the review.

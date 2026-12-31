@@ -1,0 +1,4 @@
+# Build in the known-good 64-bit Python 3.8 environment.
+PySide2==5.15.2.1
+libtorrent==1.2.19
+PyInstaller==6.11.1
